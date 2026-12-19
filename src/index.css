@@ -1,0 +1,228 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Barlow Condensed", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #070b12;
+  --color-surface: #0e1522;
+  --color-surface-raised: #131c2e;
+  --color-surface-hover: #182338;
+  --color-line: rgba(255, 255, 255, 0.08);
+  --color-line-strong: rgba(255, 255, 255, 0.14);
+}
+
+@layer base {
+  html {
+    background-color: #070b12;
+    color: #f1f5f9;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    letter-spacing: 0.008em;
+  }
+
+  /* Optical balance on headlines */
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  /* Reduced motion accessibility */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom), 0px);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* FragGrid Interactive AI Guide animations */
+@keyframes guide-pop-in {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes guide-modal-in {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes guide-step-in {
+  0% {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes guide-msg-in {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes guide-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes guide-pulse-ring {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+}
+
+@keyframes guide-dot-bounce {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  30% {
+    transform: translateY(-5px);
+    opacity: 1;
+  }
+}
+
+@keyframes guide-caret {
+  0%, 45% {
+    opacity: 1;
+  }
+  55%, 100% {
+    opacity: 0;
+  }
+}
+
+@keyframes guide-scan {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.animate-guide-pop {
+  animation: guide-pop-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-guide-modal {
+  animation: guide-modal-in 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-guide-step {
+  animation: guide-step-in 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-guide-msg {
+  animation: guide-msg-in 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-guide-float {
+  animation: guide-float 3.4s ease-in-out infinite;
+}
+
+.animate-guide-pulse-ring {
+  animation: guide-pulse-ring 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-guide-dot {
+  animation: guide-dot-bounce 1.2s ease-in-out infinite;
+}
+
+.animate-guide-caret {
+  animation: guide-caret 0.8s steps(2, start) infinite;
+}
+
+.animate-guide-scan {
+  animation: guide-scan 3.2s linear infinite;
+}
+
+@keyframes guide-cloud-bob {
+  0%, 100% {
+    transform: translateY(0) translateX(0) rotate(-0.8deg);
+  }
+  50% {
+    transform: translateY(-6px) translateX(2px) rotate(0.8deg);
+  }
+}
+
+@keyframes guide-cloud-bubble {
+  0%, 100% {
+    transform: translateY(0) scale(0.95);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translateY(-3px) scale(1.1);
+    opacity: 1;
+  }
+}
+
+.animate-guide-cloud {
+  animation: guide-cloud-bob 3.6s ease-in-out infinite;
+}
+
+.animate-guide-bubble {
+  animation: guide-cloud-bubble 2.4s ease-in-out infinite;
+}
+
+

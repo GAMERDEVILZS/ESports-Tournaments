@@ -1,0 +1,259 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Authenticated FragGrid player or organizer profile",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "handle": { "type": ["string", "null"], "maxLength": 32 },
+        "email": { "type": ["string", "null"], "format": "email", "maxLength": 160 },
+        "phoneNumber": { "type": ["string", "null"], "maxLength": 32 },
+        "gender": { "type": ["string", "null"], "maxLength": 32 },
+        "dob": { "type": ["string", "null"], "maxLength": 16 },
+        "bio": { "type": ["string", "null"], "maxLength": 280 },
+        "city": { "type": ["string", "null"], "maxLength": 64 },
+        "state": { "type": ["string", "null"], "maxLength": 64 },
+        "country": { "type": ["string", "null"], "maxLength": 64 },
+        "pincode": { "type": ["string", "null"], "maxLength": 16 },
+        "region": { "type": ["string", "null"], "maxLength": 48 },
+        "avatarUrl": { "type": ["string", "null"], "maxLength": 1000 },
+        "role": { "type": "string", "enum": ["player", "organizer", "guard", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "role", "createdAt"]
+    },
+    "OrganizerSettings": {
+      "title": "OrganizerSettings",
+      "description": "Global admin-controlled organizer settings including master bypass switch",
+      "type": "object",
+      "properties": {
+        "masterBypass": { "type": "boolean" },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["masterBypass", "updatedBy", "updatedAt"]
+    },
+    "GameProfile": {
+      "title": "GameProfile",
+      "description": "Player's linked and verified game account for BGMI, Free Fire MAX, or Clash of Clans",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "game": { "type": "string", "enum": ["bgmi", "freefire", "coc"] },
+        "gameUid": { "type": "string", "minLength": 3, "maxLength": 40 },
+        "ign": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "verificationStatus": { "type": "string", "enum": ["pending", "verified", "rejected"] },
+        "verificationCode": { "type": "string", "minLength": 3, "maxLength": 32 },
+        "boundAt": { "type": "string", "format": "date-time" },
+        "townHallLevel": { "type": "number" },
+        "villageName": { "type": "string", "maxLength": 64 },
+        "clanName": { "type": "string", "maxLength": 64 },
+        "screenshotName": { "type": "string", "maxLength": 160 },
+        "aiConfidence": { "type": "string", "enum": ["high", "medium", "low"] },
+        "aiFlags": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "game",
+        "gameUid",
+        "ign",
+        "verificationStatus",
+        "verificationCode",
+        "updatedAt"
+      ]
+    },
+    "GameUidBinding": {
+      "title": "GameUidBinding",
+      "description": "Unique ownership lock guaranteeing a gameUid cannot be bound to two different users in the same game",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "game": { "type": "string", "enum": ["bgmi", "freefire", "coc"] },
+        "gameUid": { "type": "string", "minLength": 3, "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "game", "gameUid", "createdAt"]
+    },
+    "Tournament": {
+      "title": "Tournament",
+      "description": "Public tournament metadata without private room credentials",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "game": { "type": "string", "enum": ["bgmi", "freefire", "coc"] },
+        "format": { "type": "string", "enum": ["Solo", "Duo", "Trio", "Squad"] },
+        "mode": {
+          "type": "string",
+          "enum": ["BR / Long Map", "CS (Clash Squad)", "Clan War", "Legend Ladder"]
+        },
+        "entryType": { "type": "string", "enum": ["Free", "Sponsor-Funded", "Unpaid/Scrims"] },
+        "sponsor": { "type": "string", "maxLength": 80 },
+        "prizePool": { "type": "string", "minLength": 1, "maxLength": 48 },
+        "map": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "server": { "type": "string", "minLength": 1, "maxLength": 48 },
+        "maxSlots": { "type": "number" },
+        "filledSlots": { "type": "number" },
+        "startTime": { "type": "string", "format": "date-time" },
+        "roomRevealAt": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["open", "live", "completed"] },
+        "rules": { "type": "array" },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "game",
+        "format",
+        "mode",
+        "entryType",
+        "prizePool",
+        "map",
+        "server",
+        "maxSlots",
+        "filledSlots",
+        "startTime",
+        "roomRevealAt",
+        "status",
+        "rules",
+        "createdBy",
+        "createdAt"
+      ]
+    },
+    "TournamentRoomSecret": {
+      "title": "TournamentRoomSecret",
+      "description": "Protected room ID and password revealed only to registered players past roomRevealAt or admins",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "roomPassword": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "releasedByAdmin": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomId", "roomPassword", "releasedByAdmin", "updatedAt"]
+    },
+    "Registration": {
+      "title": "Registration",
+      "description": "Squad or player registration locking a slot in a tournament",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "squadName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "squadTag": { "type": "string", "minLength": 1, "maxLength": 8 },
+        "captainId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "captainName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "memberGameUids": { "type": "array" },
+        "slotNumber": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "tournamentId",
+        "squadName",
+        "squadTag",
+        "captainId",
+        "captainName",
+        "memberGameUids",
+        "slotNumber",
+        "createdAt"
+      ]
+    },
+    "MatchResult": {
+      "title": "MatchResult",
+      "description": "Published custom match leaderboard results keyed by tournamentId and matchId",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "matchId": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "isClashSquad": { "type": "boolean" },
+        "scoredTeams": { "type": "array" },
+        "publishedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "publishedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "tournamentId",
+        "matchId",
+        "isClashSquad",
+        "scoredTeams",
+        "publishedBy",
+        "publishedAt"
+      ]
+    },
+    "Squad": {
+      "title": "Squad",
+      "description": "User-owned roster of up to 4 players across supported games",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "tag": { "type": "string", "minLength": 1, "maxLength": 6 },
+        "primaryGame": { "type": "string", "enum": ["bgmi", "freefire", "coc"] },
+        "members": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "tag", "primaryGame", "members", "createdAt", "updatedAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Official admin or organizer post visible only to verified members",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "category": { "type": "string", "enum": ["update", "rule", "event", "alert"] },
+        "pinned": { "type": "boolean" },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authorRole": { "type": "string", "enum": ["player", "organizer", "guard", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "category", "pinned", "authorId", "authorName", "authorRole", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Private user account documents (PII isolated to owner and admin)"
+    },
+    "/gameProfiles/{profileId}": {
+      "schema": { "$ref": "#/entities/GameProfile" },
+      "description": "Player linked game accounts keyed by {userId}_{game}"
+    },
+    "/gameUidBindings/{bindingId}": {
+      "schema": { "$ref": "#/entities/GameUidBinding" },
+      "description": "Uniqueness lock documents keyed by {game}_{normalizedUid}"
+    },
+    "/tournaments/{tournamentId}": {
+      "schema": { "$ref": "#/entities/Tournament" },
+      "description": "Verified-member tournament listings without secret room credentials"
+    },
+    "/tournaments/{tournamentId}/secrets/{secretId}": {
+      "schema": { "$ref": "#/entities/TournamentRoomSecret" },
+      "description": "Room ID and Password gated by registration and roomRevealAt"
+    },
+    "/registrations/{registrationId}": {
+      "schema": { "$ref": "#/entities/Registration" },
+      "description": "Tournament slot registrations keyed by {tournamentId}_{captainId}"
+    },
+    "/matchResults/{resultId}": {
+      "schema": { "$ref": "#/entities/MatchResult" },
+      "description": "Published custom match results keyed by {tournamentId}_{matchId}"
+    },
+    "/squads/{squadId}": {
+      "schema": { "$ref": "#/entities/Squad" },
+      "description": "Persistent player squads and rosters"
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/OrganizerSettings" },
+      "description": "Organizer configuration documents such as master bypass switch"
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Official posts and rule updates visible to verified members"
+    }
+  }
+}

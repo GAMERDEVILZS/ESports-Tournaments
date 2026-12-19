@@ -1,0 +1,6 @@
+{
+  "name": "FragGrid",
+  "description": "Mobile-first esports tournament platform for BGMI, Free Fire MAX, and Clash of Clans with verified game IDs, squad registration, live match lobbies, and organizer controls.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
